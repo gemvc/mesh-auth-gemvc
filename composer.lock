@@ -455,7 +455,7 @@
             "dist": {
                 "type": "path",
                 "url": "../gemvc",
-                "reference": "9eb32cbce1c884a6aaa6366aaf6e760daeb0c008"
+                "reference": "c77090c4a790a261db9d21c8648454088b531bf6"
             },
             "require": {
                 "firebase/php-jwt": "^7.0.0",

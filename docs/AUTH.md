@@ -1,12 +1,12 @@
 # GEMVC JWT → Mesh user authentication
 
-Unpublished adapter `gemvc/mesh-auth-gemvc`. It is not a login service, user store, refresh-token issuer, or Aggregator.
+Adapter `gemvc/mesh-auth-gemvc`. It is not a login service, user store, refresh-token issuer, or Aggregator.
 
 ## Reused APIs
 
 | Piece | Source |
 |---|---|
-| `JWTToken` minting (`createAccessToken`, `createRefreshToken`, `createAsymmetricAccessToken`) | `gemvc/library` 5.22.4 |
+| `JWTToken` minting (`createAccessToken`, `createRefreshToken`, `createAsymmetricAccessToken`) | `gemvc/library` 5.22.5 |
 | `TokenVerifierInterface`, `Hs256TokenVerifier`, `Rs256TokenVerifier`, `TokenVerifierFactory` | `gemvc/library` |
 | `Request` / `JWTToken::extractToken()` | `gemvc/library` |
 | `UserAuthenticator`, `UnverifiedMaterial`, `VerifiedUserContext`, `UserAuthenticationPolicy`, `RolePermissionMap`, `UserDelegationIssuer` | `gemvc/mesh-contracts` 0.4.1 |
@@ -26,13 +26,13 @@ Default posture is **strict**:
 - `user_id` must be a positive integer (Mesh user id is its decimal text).
 - `role` is comma-separated GEMVC roles. Roles are not permissions. `RolePermissionMap` is applied later by `UserDelegationIssuer`.
 
-`JWTToken::verify()` is **not** sufficient by itself: library 5.22.4 does not check `aud` or token `type`.
+`JWTToken::verify()` is **not** sufficient by itself for Mesh: library verify does not check token `type`. When `TOKEN_AUDIENCE` is set, library 5.22.5 does require `aud`. The adapter still enforces purpose, issuer list, and Mesh audience policy.
 
 ## Legacy missing-audience profile
 
-Library 5.22.4 `JWTToken::buildPayloadArray()` does not mint `aud`. Tokens produced by `createAccessToken()` without `TOKEN_AUDIENCE` fail the strict profile.
+Library 5.22.4 and earlier do not mint `aud`. Tokens produced by `createAccessToken()` without `TOKEN_AUDIENCE` fail the strict profile.
 
-Library **5.22.5** (unpublished) adds optional `TOKEN_AUDIENCE`. When that env is set, native `createAccessToken()` includes `aud` and the **strict** Mesh profile is the recommended configuration.
+Library **5.22.5** adds optional `TOKEN_AUDIENCE`. When that env is set, native `createAccessToken()` includes `aud` and the **strict** Mesh profile is the recommended configuration.
 
 `GemvcJwtAuthenticationProfile::legacyMissingAudience(..., authorizeLegacyMissingAudience: true)` is the only way to accept those tokens. It requires:
 
@@ -44,8 +44,6 @@ Library **5.22.5** (unpublished) adds optional `TOKEN_AUDIENCE`. When that env i
 6. Operator-controlled deployment isolation.
 
 If a legacy token **does** carry `aud`, that audience must still match `acceptedAudiences`. An empty audience list cannot authorize a present `aud`. **Issuer validation is not audience validation.**
-
-No library change is required to ship this adapter. A future optional `aud` on `JWTToken` minting would allow the strict profile for native GEMVC tokens; that enhancement is not in this candidate.
 
 ## Tenants
 

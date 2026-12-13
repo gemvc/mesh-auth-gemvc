@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97c8ce7cb7be9ca7d7a5040cf50915c6",
+    "content-hash": "2f4f2029691f48d38a147dedf3d8fefe",
     "packages": [
         {
             "name": "firebase/php-jwt",
@@ -451,11 +451,17 @@
         },
         {
             "name": "gemvc/library",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "../gemvc",
+            "version": "5.22.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/gemvc/gemvc.git",
                 "reference": "c77090c4a790a261db9d21c8648454088b531bf6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/gemvc/gemvc/zipball/c77090c4a790a261db9d21c8648454088b531bf6",
+                "reference": "c77090c4a790a261db9d21c8648454088b531bf6",
+                "shasum": ""
             },
             "require": {
                 "firebase/php-jwt": "^7.0.0",
@@ -504,39 +510,20 @@
                 }
             },
             "autoload": {
-                "psr-4": {
-                    "Gemvc\\": "src/",
-                    "Gemvc\\Database\\": "src/database/",
-                    "Gemvc\\Database\\Query\\": "src/database/query/",
-                    "Gemvc\\Http\\": "src/http/",
-                    "Gemvc\\Core\\": "src/core/",
-                    "Gemvc\\CLI\\": "src/CLI/",
-                    "Gemvc\\CLI\\Commands\\": "src/CLI/commands/"
-                },
                 "files": [
                     "src/database/SqlEnumCondition.php"
-                ]
+                ],
+                "psr-4": {
+                    "Gemvc\\": "src/",
+                    "Gemvc\\CLI\\": "src/CLI/",
+                    "Gemvc\\Core\\": "src/core/",
+                    "Gemvc\\Http\\": "src/http/",
+                    "Gemvc\\Database\\": "src/database/",
+                    "Gemvc\\CLI\\Commands\\": "src/CLI/commands/",
+                    "Gemvc\\Database\\Query\\": "src/database/query/"
+                }
             },
-            "archive": {
-                "exclude": [
-                    "/docs",
-                    "/tests",
-                    "/.phpunit.cache",
-                    "/phpunit.xml",
-                    "/phpstan.neon",
-                    "/coverage",
-                    "/test-results.xml",
-                    "/.github",
-                    "/.gitignore",
-                    "/.gitattributes",
-                    "/docker-compose-production-comments.yml"
-                ]
-            },
-            "scripts": {
-                "phpstan": [
-                    "phpstan analyse -c phpstan.neon --memory-limit=512M"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -548,9 +535,11 @@
             ],
             "description": "Server-agnostic REST API microservice framework (Apache, Nginx, FrankenPHP, OpenSwoole)",
             "homepage": "https://gemvc.de",
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/gemvc/gemvc/issues",
+                "source": "https://github.com/gemvc/gemvc/tree/5.22.5"
+            },
+            "time": "2026-12-13T23:19:04+00:00"
         },
         {
             "name": "gemvc/mesh-contracts",
@@ -2566,7 +2555,7 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,

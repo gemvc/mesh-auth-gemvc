@@ -32,6 +32,15 @@ final class GemvcJwtUserAuthenticatorTest extends TestCase
         $this->strict()->authenticate($this->bearer($token));
     }
 
+    public function testNativeGemvcAccessTokenWithConfiguredAudienceSatisfiesStrictPolicy(): void
+    {
+        $token = JwtFactory::gemvcAccessWithAudience();
+        $session = $this->strict()->authenticateUser($this->bearer($token));
+        self::assertSame('42', $session->user->userId);
+        self::assertSame(JwtFactory::AUDIENCE, $session->user->audience);
+        self::assertSame(['clerk'], $session->user->roles);
+    }
+
     public function testValidAccessTokenWithAudienceBecomesVerifiedUser(): void
     {
         $token = JwtFactory::encodeHs256(['aud' => JwtFactory::AUDIENCE]);

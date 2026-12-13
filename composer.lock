@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7412df88ea65a6362700439c54d57f77",
+    "content-hash": "97c8ce7cb7be9ca7d7a5040cf50915c6",
     "packages": [
         {
             "name": "firebase/php-jwt",
@@ -451,17 +451,11 @@
         },
         {
             "name": "gemvc/library",
-            "version": "5.22.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/gemvc/gemvc.git",
-                "reference": "af62b3e77bb071da959d56a18b42aa412e88094a"
-            },
+            "version": "dev-main",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/gemvc/gemvc/zipball/af62b3e77bb071da959d56a18b42aa412e88094a",
-                "reference": "af62b3e77bb071da959d56a18b42aa412e88094a",
-                "shasum": ""
+                "type": "path",
+                "url": "../gemvc",
+                "reference": "9eb32cbce1c884a6aaa6366aaf6e760daeb0c008"
             },
             "require": {
                 "firebase/php-jwt": "^7.0.0",
@@ -510,20 +504,39 @@
                 }
             },
             "autoload": {
-                "files": [
-                    "src/database/SqlEnumCondition.php"
-                ],
                 "psr-4": {
                     "Gemvc\\": "src/",
-                    "Gemvc\\CLI\\": "src/CLI/",
-                    "Gemvc\\Core\\": "src/core/",
-                    "Gemvc\\Http\\": "src/http/",
                     "Gemvc\\Database\\": "src/database/",
-                    "Gemvc\\CLI\\Commands\\": "src/CLI/commands/",
-                    "Gemvc\\Database\\Query\\": "src/database/query/"
-                }
+                    "Gemvc\\Database\\Query\\": "src/database/query/",
+                    "Gemvc\\Http\\": "src/http/",
+                    "Gemvc\\Core\\": "src/core/",
+                    "Gemvc\\CLI\\": "src/CLI/",
+                    "Gemvc\\CLI\\Commands\\": "src/CLI/commands/"
+                },
+                "files": [
+                    "src/database/SqlEnumCondition.php"
+                ]
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "archive": {
+                "exclude": [
+                    "/docs",
+                    "/tests",
+                    "/.phpunit.cache",
+                    "/phpunit.xml",
+                    "/phpstan.neon",
+                    "/coverage",
+                    "/test-results.xml",
+                    "/.github",
+                    "/.gitignore",
+                    "/.gitattributes",
+                    "/docker-compose-production-comments.yml"
+                ]
+            },
+            "scripts": {
+                "phpstan": [
+                    "phpstan analyse -c phpstan.neon --memory-limit=512M"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -533,13 +546,11 @@
                     "email": "ali.khorsandfard@gmail.com"
                 }
             ],
-            "description": "Server Agnostic (openSwoole/Nginx/Apache) Rest Api Microservice ready Framework/Library",
+            "description": "Server-agnostic REST API microservice framework (Apache, Nginx, FrankenPHP, OpenSwoole)",
             "homepage": "https://gemvc.de",
-            "support": {
-                "issues": "https://github.com/gemvc/gemvc/issues",
-                "source": "https://github.com/gemvc/gemvc/tree/5.22.4"
-            },
-            "time": "2026-12-11T16:18:08+00:00"
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "gemvc/mesh-contracts",
@@ -2555,7 +2566,7 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,

@@ -18,7 +18,7 @@
     "require": {
         "php": ">=8.2",
         "ext-openssl": "*",
-        "gemvc/library": "^5.22.4",
+        "gemvc/library": "^5.22.5",
         "gemvc/mesh-contracts": "^0.4.1",
         "gemvc/mesh-identity": "^0.1.3"
     },
@@ -53,6 +53,15 @@
         "phpstan": "phpstan analyse --no-progress",
         "test": "phpunit --no-coverage"
     },
-    "minimum-stability": "stable",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../gemvc",
+            "options": {
+                "canonical": false
+            }
+        }
+    ],
+    "minimum-stability": "dev",
     "prefer-stable": true
 }

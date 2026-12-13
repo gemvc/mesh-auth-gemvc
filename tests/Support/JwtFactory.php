@@ -20,6 +20,7 @@ final class JwtFactory
         $_ENV['TOKEN_SECRET'] = self::SECRET;
         $_ENV['TOKEN_ISSUER'] = self::ISSUER;
         $_ENV['TOKEN_VERIFY_ALG'] = 'HS256';
+        unset($_ENV['TOKEN_AUDIENCE']);
         $_ENV['ACCESS_TOKEN_VALIDATION_IN_SECONDS'] = '300';
         $_ENV['REFRESH_TOKEN_VALIDATION_IN_SECONDS'] = '3600';
     }
@@ -27,6 +28,18 @@ final class JwtFactory
     public static function gemvcAccess(int $userId = 42, ?string $role = 'clerk'): string
     {
         self::configureHs256Env();
+        $jwt = new JWTToken();
+        $jwt->role = $role;
+        $jwt->company_id = 7;
+        $jwt->branch_id = 3;
+
+        return $jwt->createAccessToken($userId);
+    }
+
+    public static function gemvcAccessWithAudience(int $userId = 42, ?string $role = 'clerk'): string
+    {
+        self::configureHs256Env();
+        $_ENV['TOKEN_AUDIENCE'] = self::AUDIENCE;
         $jwt = new JWTToken();
         $jwt->role = $role;
         $jwt->company_id = 7;

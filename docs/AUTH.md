@@ -30,7 +30,9 @@ Default posture is **strict**:
 
 ## Legacy missing-audience profile
 
-Library 5.22.4 `JWTToken::buildPayloadArray()` does not mint `aud`. Tokens produced by `createAccessToken()` fail the strict profile.
+Library 5.22.4 `JWTToken::buildPayloadArray()` does not mint `aud`. Tokens produced by `createAccessToken()` without `TOKEN_AUDIENCE` fail the strict profile.
+
+Library **5.22.5** (unpublished) adds optional `TOKEN_AUDIENCE`. When that env is set, native `createAccessToken()` includes `aud` and the **strict** Mesh profile is the recommended configuration.
 
 `GemvcJwtAuthenticationProfile::legacyMissingAudience(..., authorizeLegacyMissingAudience: true)` is the only way to accept those tokens. It requires:
 
